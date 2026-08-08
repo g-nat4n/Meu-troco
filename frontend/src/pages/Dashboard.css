@@ -1,0 +1,655 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+
+/* =====================================
+   PÁGINA
+===================================== */
+
+.dashboard-page {
+    min-height: 100vh;
+    width: 100%;
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(188, 229, 255, 0.07),
+            transparent 32%
+        ),
+        #0b1117;
+
+    color: #ffffff;
+
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+}
+
+
+/* =====================================
+   HEADER
+===================================== */
+
+.dashboard-header {
+    height: 76px;
+
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 5%;
+
+    border-bottom: 1px solid #18232c;
+
+    background: rgba(11, 17, 23, 0.88);
+
+    backdrop-filter: blur(12px);
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 10;
+}
+
+
+/* =====================================
+   MARCA
+===================================== */
+
+.dashboard-brand {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+.dashboard-logo {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #bce5ff,
+            #70c7ff
+        );
+
+    color: #07121b;
+
+    font-size: 18px;
+
+    font-weight: 800;
+
+    box-shadow:
+        0 6px 20px rgba(188, 229, 255, 0.12);
+}
+
+
+.dashboard-brand-name {
+    font-size: 21px;
+
+    font-weight: 800;
+
+    letter-spacing: -0.7px;
+}
+
+
+.dashboard-brand-name span {
+    color: #bce5ff;
+}
+
+
+/* =====================================
+   BOTÃO SAIR
+===================================== */
+
+.logout-button {
+    padding: 9px 17px;
+
+    border-radius: 8px;
+
+    border: 1px solid #26333d;
+
+    background: #111a22;
+
+    color: #aebbc4;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.logout-button:hover {
+    border-color: #bce5ff;
+
+    color: #bce5ff;
+
+    background: rgba(188, 229, 255, 0.05);
+}
+
+
+/* =====================================
+   CONTEÚDO
+===================================== */
+
+.dashboard-content {
+    width: 100%;
+
+    max-width: 1350px;
+
+    margin: 0 auto;
+
+    padding: 50px 5% 70px;
+}
+
+
+/* =====================================
+   BOAS-VINDAS
+===================================== */
+
+.dashboard-welcome {
+    margin-bottom: 34px;
+}
+
+
+.dashboard-overline {
+    display: block;
+
+    margin-bottom: 9px;
+
+    color: #bce5ff;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+}
+
+
+.dashboard-welcome h1 {
+    margin: 0 0 8px;
+
+    font-size: 30px;
+
+    letter-spacing: -1px;
+}
+
+
+.dashboard-welcome p {
+    margin: 0;
+
+    color: #6f7d87;
+
+    font-size: 14px;
+}
+
+
+/* =====================================
+   CARDS FINANCEIROS
+===================================== */
+
+.finance-cards {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 18px;
+
+    margin-bottom: 22px;
+}
+
+
+.finance-card {
+    min-height: 170px;
+
+    padding: 24px;
+
+    border-radius: 14px;
+
+    border: 1px solid #1e2b34;
+
+    background: #101820;
+
+    transition:
+        transform 0.2s,
+        border-color 0.2s;
+}
+
+
+.finance-card:hover {
+    transform: translateY(-2px);
+
+    border-color: #30424f;
+}
+
+
+/* CARD SALDO */
+
+.balance-card {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(188, 229, 255, 0.12),
+            rgba(16, 24, 32, 0.95)
+        );
+
+    border-color: rgba(188, 229, 255, 0.18);
+}
+
+
+.finance-card-top {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 25px;
+
+    color: #7d8a94;
+
+    font-size: 13px;
+}
+
+
+.finance-icon {
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 9px;
+
+    background: rgba(188, 229, 255, 0.08);
+
+    color: #bce5ff;
+
+    font-size: 15px;
+
+    font-weight: 700;
+}
+
+
+.income-icon {
+    color: #7dd3a5;
+
+    background: rgba(125, 211, 165, 0.08);
+}
+
+
+.expense-icon {
+    color: #f58b8b;
+
+    background: rgba(245, 139, 139, 0.08);
+}
+
+
+.finance-card strong {
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 26px;
+
+    letter-spacing: -0.8px;
+}
+
+
+.finance-card small {
+    color: #596773;
+
+    font-size: 11px;
+}
+
+
+/* =====================================
+   GRID PRINCIPAL
+===================================== */
+
+.dashboard-grid {
+    display: grid;
+
+    grid-template-columns:
+        1.65fr
+        1fr;
+
+    gap: 22px;
+}
+
+
+/* =====================================
+   PAINÉIS
+===================================== */
+
+.dashboard-panel {
+    min-height: 390px;
+
+    border-radius: 14px;
+
+    border: 1px solid #1e2b34;
+
+    background: #101820;
+
+    overflow: hidden;
+}
+
+
+.panel-header {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 22px 24px;
+
+    border-bottom: 1px solid #1b2831;
+}
+
+
+.panel-header h2 {
+    margin: 0 0 5px;
+
+    font-size: 16px;
+
+    font-weight: 700;
+}
+
+
+.panel-header p {
+    margin: 0;
+
+    color: #596773;
+
+    font-size: 11px;
+}
+
+
+.panel-action {
+    border: none;
+
+    background: transparent;
+
+    color: #bce5ff;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+.panel-action:hover {
+    color: #ffffff;
+}
+
+
+/* =====================================
+   ESTADO VAZIO
+===================================== */
+
+.empty-state {
+    min-height: 300px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 30px;
+}
+
+
+.empty-icon {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 18px;
+
+    border-radius: 14px;
+
+    background: rgba(188, 229, 255, 0.07);
+
+    color: #bce5ff;
+
+    font-size: 20px;
+
+    font-weight: 800;
+}
+
+
+.empty-state h3 {
+    margin: 0 0 7px;
+
+    font-size: 15px;
+}
+
+
+.empty-state p {
+    max-width: 260px;
+
+    margin: 0 0 22px;
+
+    color: #596773;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+}
+
+
+.empty-button {
+    padding: 10px 16px;
+
+    border: 1px solid #30414d;
+
+    border-radius: 8px;
+
+    background: #15212a;
+
+    color: #bce5ff;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.empty-button:hover {
+    border-color: #bce5ff;
+
+    background: rgba(188, 229, 255, 0.06);
+}
+
+
+/* =====================================
+   RESUMO
+===================================== */
+
+.summary-panel {
+    min-height: 390px;
+}
+
+
+.summary-item {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 20px 24px;
+
+    border-bottom: 1px solid #1b2831;
+
+    font-size: 13px;
+}
+
+
+.summary-label {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    color: #9aa7b0;
+}
+
+
+.summary-item strong {
+    color: #dce7ee;
+
+    font-size: 13px;
+}
+
+
+.summary-dot {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+}
+
+
+.income-dot {
+    background: #7dd3a5;
+
+    box-shadow:
+        0 0 10px rgba(125, 211, 165, 0.35);
+}
+
+
+.expense-dot {
+    background: #f58b8b;
+
+    box-shadow:
+        0 0 10px rgba(245, 139, 139, 0.35);
+}
+
+
+.summary-total {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin: 24px;
+
+    padding: 18px;
+
+    border-radius: 10px;
+
+    background: #151f27;
+
+    color: #8b98a2;
+
+    font-size: 13px;
+}
+
+
+.summary-total strong {
+    color: #bce5ff;
+
+    font-size: 16px;
+}
+
+
+/* =====================================
+   RESPONSIVO
+===================================== */
+
+@media (max-width: 900px) {
+
+    .finance-cards {
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .dashboard-grid {
+        grid-template-columns:
+            1fr;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .dashboard-header {
+        padding: 0 20px;
+    }
+
+
+    .dashboard-content {
+        padding:
+            35px 20px 50px;
+    }
+
+
+    .dashboard-welcome h1 {
+        font-size: 25px;
+    }
+
+
+    .finance-card {
+        min-height: 150px;
+    }
+
+
+    .dashboard-brand-name {
+        font-size: 19px;
+    }
+
+}
+
