@@ -39,4 +39,28 @@ public class TransacaoController {
                 transacaoService.listarMinhasTransacoes()
         );
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Transacao> atualizar(
+            @PathVariable Long id,
+            @RequestBody TransacaoRequest request
+    ) {
+        return ResponseEntity.ok(transacaoService.atualizar(id, request));
+    }
+
+
+    @PatchMapping("/{id}/paga")
+    public ResponseEntity<Transacao> alternarPaga(
+            @PathVariable Long id,
+            @RequestParam boolean status
+    ) {
+        return ResponseEntity.ok(transacaoService.alternarStatusPaga(id, status));
+    }
+
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deletar(@PathVariable Long id) {
+        transacaoService.deletar(id);
+        return ResponseEntity.noContent().build();
+    }
 }

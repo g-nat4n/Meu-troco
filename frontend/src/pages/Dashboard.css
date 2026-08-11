@@ -169,7 +169,6 @@ body {
     border-color: #30424f;
 }
 
-/* CARD SALDO */
 .balance-card {
     background:
         linear-gradient(
@@ -415,12 +414,24 @@ body {
     display: block;
     color: #e2e8f0;
     font-size: 14px;
+}
+
+.transaction-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     margin-bottom: 4px;
 }
 
 .transaction-info small {
     color: #6f7d87;
     font-size: 12px;
+}
+
+.transaction-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
 }
 
 .transaction-amount {
@@ -433,6 +444,81 @@ body {
 }
 
 .transaction-amount.expense {
+    color: #f58b8b;
+}
+
+/* CHECKBOX INTERATIVO NA LISTA */
+.checkbox-paid-container {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.checkbox-paid-container input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    accent-color: #bce5ff;
+    cursor: pointer;
+}
+
+/* STATUS BADGES */
+.status-badge {
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 700;
+    user-select: none;
+}
+
+.status-paga {
+    background: rgba(125, 211, 165, 0.15);
+    color: #7dd3a5;
+    border: 1px solid rgba(125, 211, 165, 0.3);
+}
+
+.status-pendente {
+    background: rgba(245, 198, 139, 0.15);
+    color: #f5c68b;
+    border: 1px solid rgba(245, 198, 139, 0.3);
+}
+
+/* =====================================
+   BOTÕES DE AÇÃO (LIXEIRA E EDITAR)
+===================================== */
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid #23313d;
+    background: #141e27;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.icon-btn:hover {
+    transform: translateY(-1px);
+}
+
+.edit-btn:hover {
+    background: rgba(112, 199, 255, 0.12);
+    border-color: rgba(112, 199, 255, 0.4);
+    color: #70c7ff;
+}
+
+.delete-btn:hover {
+    background: rgba(245, 139, 139, 0.12);
+    border-color: rgba(245, 139, 139, 0.4);
     color: #f58b8b;
 }
 
@@ -495,6 +581,27 @@ body {
 .form-group input:focus,
 .form-group select:focus {
     border-color: #bce5ff;
+}
+
+.checkbox-group {
+    margin-top: 8px;
+}
+
+.checkbox-label {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 13px !important;
+    color: #e2e8f0 !important;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #bce5ff;
+    cursor: pointer;
 }
 
 .modal-actions {

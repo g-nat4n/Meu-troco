@@ -10,6 +10,7 @@ public record TransacaoRequest(
         BigDecimal valor,
         TipoTransacao tipo,
         String categoria,
-        LocalDate data
+        LocalDate data,
+        Boolean paga
 ) {
 }

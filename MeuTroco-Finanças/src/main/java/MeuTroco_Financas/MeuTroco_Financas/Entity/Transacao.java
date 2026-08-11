@@ -29,10 +29,22 @@ public class Transacao {
     @Column(nullable = false)
     private LocalDate data;
 
+
+    @Column(name = "paga")
+    private boolean paga = false;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "usuario_id", nullable = false)
     private Usuario usuario;
 
+
+    public boolean isPaga() {
+        return paga;
+    }
+
+    public void setPaga(boolean paga) {
+        this.paga = paga;
+    }
 
     public Transacao() {
     }
