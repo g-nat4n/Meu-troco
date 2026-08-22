@@ -1,6 +1,8 @@
 package MeuTroco_Financas.MeuTroco_Financas.Service;
 
+import MeuTroco_Financas.MeuTroco_Financas.Dto.GraficoMensalDTO;
 import MeuTroco_Financas.MeuTroco_Financas.Dto.TransacaoRequest;
+import MeuTroco_Financas.MeuTroco_Financas.Entity.TipoTransacao;
 import MeuTroco_Financas.MeuTroco_Financas.Entity.Transacao;
 import MeuTroco_Financas.MeuTroco_Financas.Entity.Usuario;
 import MeuTroco_Financas.MeuTroco_Financas.Repository.TransacaoRepository;
@@ -9,7 +11,13 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
+import java.time.YearMonth;
+import java.util.Map;
+import java.util.Optional;
+
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class TransacaoService {
@@ -25,7 +33,7 @@ public class TransacaoService {
         this.usuarioRepository = usuarioRepository;
     }
 
-    // Método auxiliar que faltava para buscar o usuário logado no Spring Security
+
     private Usuario getUsuarioAutenticado() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String email = authentication.getName();
@@ -91,5 +99,50 @@ public class TransacaoService {
                 .orElseThrow(() -> new RuntimeException("Transação não encontrada ou acesso negado"));
 
         transacaoRepository.delete(transacao);
+    }
+
+
+    public List<GraficoMensalDTO> obterGraficoMensal() {
+
+        Usuario usuario = getUsuarioAutenticado();
+
+        List<Transacao> transacoes =
+                transacaoRepository.findByUsuario(usuario);
+
+        Map<YearMonth, List<Transacao>> agrupadas =
+                transacoes.stream()
+                        .collect(Collectors.groupingBy(
+                                t -> YearMonth.from(t.getData())
+                        ));
+
+        return agrupadas.entrySet()
+                .stream()
+                .sorted(Map.Entry.comparingByKey())
+                .map(entry -> {
+
+                    YearMonth mes = entry.getKey();
+                    List<Transacao> transacoesDoMes = entry.getValue();
+
+                    BigDecimal entradas = transacoesDoMes.stream()
+                            .filter(t -> t.getTipo() == TipoTransacao.ENTRADA)
+                            .map(Transacao::getValor)
+                            .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+                    BigDecimal saidas = transacoesDoMes.stream()
+                            .filter(t -> t.getTipo() == TipoTransacao.SAIDA)
+                            .map(Transacao::getValor)
+                            .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+                    // SALDO SOMENTE DO MÊS
+                    BigDecimal saldo = entradas.subtract(saidas);
+
+                    return new GraficoMensalDTO(
+                            mes.toString(),
+                            entradas,
+                            saidas,
+                            saldo
+                    );
+                })
+                .toList();
     }
 }

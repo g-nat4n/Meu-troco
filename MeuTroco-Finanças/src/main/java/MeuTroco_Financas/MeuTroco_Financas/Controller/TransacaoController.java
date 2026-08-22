@@ -1,5 +1,6 @@
 package MeuTroco_Financas.MeuTroco_Financas.Controller;
 
+import MeuTroco_Financas.MeuTroco_Financas.Dto.GraficoMensalDTO;
 import MeuTroco_Financas.MeuTroco_Financas.Dto.TransacaoRequest;
 import MeuTroco_Financas.MeuTroco_Financas.Entity.Transacao;
 import MeuTroco_Financas.MeuTroco_Financas.Service.TransacaoService;
@@ -62,5 +63,11 @@ public class TransacaoController {
     public ResponseEntity<Void> deletar(@PathVariable Long id) {
         transacaoService.deletar(id);
         return ResponseEntity.noContent().build();
+    }
+
+
+    @GetMapping("/grafico-mensal")
+    public List<GraficoMensalDTO> graficoMensal() {
+        return transacaoService.obterGraficoMensal();
     }
 }

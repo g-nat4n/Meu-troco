@@ -7,6 +7,7 @@ import {
 import Login from "../pages/Login";
 import Registro from "../pages/Registro";
 import Dashboard from "../pages/Dashboard";
+import ChatBot from "../pages/ChatBot";
 import ProtectedRoute from "./ProtectedRoute";
 
 function AppRoutes() {
@@ -31,6 +32,11 @@ function AppRoutes() {
                     <Route
                         path="/dashboard"
                         element={<Dashboard />}
+                    />
+
+                    <Route
+                        path="/chatbot"
+                        element={<ChatBot />}
                     />
 
                 </Route>
