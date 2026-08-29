@@ -62,7 +62,7 @@ public class SecurityConfig {
 
                         .requestMatchers(
                                 "/api/chatbot/**"
-                        ).permitAll()
+                        ).authenticated()
 
                         // Demais endpoints precisam de autenticação
                         .anyRequest().authenticated()
