@@ -1,9 +1,12 @@
-
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../services/api";
+import AppLogo from "../components/AppLogo";
+import PasswordField from "../components/PasswordField";
+import { emailValido, mensagemErroApi } from "../utils/authErrors";
 import "./Registro.css";
+import "./AuthShared.css";
 
 function Registro() {
 
@@ -12,6 +15,7 @@ function Registro() {
     const [nome, setNome] = useState("");
     const [email, setEmail] = useState("");
     const [senha, setSenha] = useState("");
+    const [confirmarSenha, setConfirmarSenha] = useState("");
 
     const [erro, setErro] = useState("");
     const [sucesso, setSucesso] = useState("");
@@ -23,13 +27,29 @@ function Registro() {
 
         setErro("");
         setSucesso("");
+
+        if (!emailValido(email)) {
+            setErro("E-mail inválido");
+            return;
+        }
+
+        if (senha.length < 6) {
+            setErro("A senha deve ter no mínimo 6 caracteres");
+            return;
+        }
+
+        if (senha !== confirmarSenha) {
+            setErro("As senhas não coincidem");
+            return;
+        }
+
         setCarregando(true);
 
         try {
 
-            await api.post("/api/auth/registro", {
-                nome,
-                email,
+            await api.post("/auth/registro", {
+                nome: nome.trim(),
+                email: email.trim(),
                 senha
             });
 
@@ -43,7 +63,7 @@ function Registro() {
 
             console.error(error);
 
-            setErro("Não foi possível criar a conta.");
+            setErro(mensagemErroApi(error, "Não foi possível criar a conta."));
 
         } finally {
 
@@ -58,22 +78,15 @@ function Registro() {
 
                 <div className="registro-box">
 
-                    {/* LOGO */}
-
                     <div className="registro-logo">
 
-                        <div className="logo-icon">
-                            $
-                        </div>
+                        <AppLogo size={48} />
 
                         <div className="logo-name">
                             Meu<span>Troco</span>
                         </div>
 
                     </div>
-
-
-                    {/* CABEÇALHO */}
 
                     <div className="registro-header">
 
@@ -86,9 +99,6 @@ function Registro() {
                         </p>
 
                     </div>
-
-
-                    {/* FORMULÁRIO */}
 
                     <form onSubmit={handleRegistro}>
 
@@ -111,7 +121,6 @@ function Registro() {
 
                         </div>
 
-
                         <div className="input-group">
 
                             <label htmlFor="email">
@@ -131,29 +140,23 @@ function Registro() {
 
                         </div>
 
+                        <PasswordField
+                            id="senha"
+                            label="Senha"
+                            value={senha}
+                            onChange={setSenha}
+                            placeholder="Mínimo 6 caracteres"
+                            minLength={6}
+                        />
 
-                        <div className="input-group">
-
-                            <label htmlFor="senha">
-                                Senha
-                            </label>
-
-                            <input
-                                id="senha"
-                                type="password"
-                                value={senha}
-                                onChange={(event) =>
-                                    setSenha(event.target.value)
-                                }
-                                placeholder="Mínimo 6 caracteres"
-                                minLength={6}
-                                required
-                            />
-
-                        </div>
-
-
-                        {/* ERRO */}
+                        <PasswordField
+                            id="confirmar-senha"
+                            label="Confirmar senha"
+                            value={confirmarSenha}
+                            onChange={setConfirmarSenha}
+                            placeholder="Repita a senha"
+                            minLength={6}
+                        />
 
                         {erro && (
                             <div className="registro-error">
@@ -161,17 +164,11 @@ function Registro() {
                             </div>
                         )}
 
-
-                        {/* SUCESSO */}
-
                         {sucesso && (
                             <div className="registro-success">
                                 {sucesso}
                             </div>
                         )}
-
-
-                        {/* BOTÃO */}
 
                         <button
                             className="registro-button"
@@ -192,9 +189,6 @@ function Registro() {
 
                     </form>
 
-
-                    {/* LOGIN */}
-
                     <div className="login-text">
 
                         <span>
@@ -206,9 +200,6 @@ function Registro() {
                         </Link>
 
                     </div>
-
-
-                    {/* SEGURANÇA */}
 
                     <p className="security-text">
                         🔒 Seus dados estão protegidos

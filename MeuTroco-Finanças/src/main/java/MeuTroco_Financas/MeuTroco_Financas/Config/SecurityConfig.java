@@ -10,6 +10,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.client.RestTemplate;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -46,6 +47,9 @@ public class SecurityConfig {
                         )
                 )
 
+                .httpBasic(basic -> basic.disable())
+                .formLogin(form -> form.disable())
+
                 .authorizeHttpRequests(auth -> auth
 
                         // Permite o preflight do navegador
@@ -58,6 +62,15 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/api/auth/**"
                         ).permitAll()
+
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/arquivos/**"
+                        ).permitAll()
+
+                        .requestMatchers(
+                                "/api/chatbot/**"
+                        ).authenticated()
 
                         // Demais endpoints precisam de autenticação
                         .anyRequest().authenticated()
@@ -82,8 +95,8 @@ public class SecurityConfig {
         CorsConfiguration configuration =
                 new CorsConfiguration();
 
-        configuration.setAllowedOrigins(
-                List.of("http://localhost:5173")
+        configuration.setAllowedOriginPatterns(
+                List.of("http://localhost:*")
         );
 
         configuration.setAllowedMethods(
@@ -91,6 +104,7 @@ public class SecurityConfig {
                         "GET",
                         "POST",
                         "PUT",
+                        "PATCH",
                         "DELETE",
                         "OPTIONS"
                 )
@@ -112,4 +126,6 @@ public class SecurityConfig {
 
         return source;
     }
+
+
 }

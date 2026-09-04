@@ -6,15 +6,15 @@ import jakarta.validation.constraints.Size;
 
 public record CadastroRequest(
 
-        @NotBlank
+        @NotBlank(message = "Informe o nome")
         String nome,
 
-        @NotBlank
-        @Email
+        @NotBlank(message = "Informe o e-mail")
+        @Email(message = "E-mail inválido")
         String email,
 
-        @NotBlank
-        @Size(min=6)
+        @NotBlank(message = "Informe a senha")
+        @Size(min = 6, message = "A senha deve ter no mínimo 6 caracteres")
         String senha
 ) {
 }

@@ -30,6 +30,18 @@ public class Usuario {
     @Column(name = "data_criacao", nullable = false)
     private LocalDateTime dataCriacao;
 
+    @Column(name = "reset_token")
+    private String resetToken;
+
+    @Column(name = "reset_token_expira_em")
+    private LocalDateTime resetTokenExpiraEm;
+
+    @Column(name = "foto_perfil")
+    private String fotoPerfil;
+
+    @Column(name = "wallpaper")
+    private String wallpaper;
+
 
     public Long getId() {
         return id;
@@ -69,5 +81,37 @@ public class Usuario {
 
     public void setSenha(String senha) {
         this.senha = senha;
+    }
+
+    public String getResetToken() {
+        return resetToken;
+    }
+
+    public void setResetToken(String resetToken) {
+        this.resetToken = resetToken;
+    }
+
+    public LocalDateTime getResetTokenExpiraEm() {
+        return resetTokenExpiraEm;
+    }
+
+    public void setResetTokenExpiraEm(LocalDateTime resetTokenExpiraEm) {
+        this.resetTokenExpiraEm = resetTokenExpiraEm;
+    }
+
+    public String getFotoPerfil() {
+        return fotoPerfil;
+    }
+
+    public void setFotoPerfil(String fotoPerfil) {
+        this.fotoPerfil = fotoPerfil;
+    }
+
+    public String getWallpaper() {
+        return wallpaper;
+    }
+
+    public void setWallpaper(String wallpaper) {
+        this.wallpaper = wallpaper;
     }
 }

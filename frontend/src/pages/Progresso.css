@@ -1,0 +1,70 @@
+.progresso-header {
+    margin-bottom: 28px;
+}
+
+.progresso-header h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    letter-spacing: -0.8px;
+}
+
+.progresso-header p {
+    margin: 0;
+    color: #7f8b95;
+    font-size: 14px;
+}
+
+.progress-up {
+    border-color: rgba(125, 211, 165, 0.22);
+}
+
+.progress-down {
+    border-color: rgba(245, 139, 139, 0.22);
+}
+
+.progresso-meses {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 20px;
+}
+
+.progresso-mes-card {
+    padding: 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(188, 229, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.progresso-mes-card strong {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.progresso-mes-card p {
+    margin: 0 0 6px;
+    color: #7f8b95;
+    font-size: 12px;
+}
+
+.progresso-mes-card .income {
+    color: #7dd3a5;
+}
+
+.progresso-mes-card .expense {
+    color: #f58b8b;
+}
+
+.progresso-mes-card small {
+    display: block;
+    margin-top: 8px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+@media (max-width: 700px) {
+    .progresso-meses {
+        grid-template-columns: 1fr;
+    }
+}
