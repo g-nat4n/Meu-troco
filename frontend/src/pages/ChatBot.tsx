@@ -3,6 +3,7 @@ import type { KeyboardEvent } from "react";
 
 import "./Chatbot.css";
 import api from "../services/api";
+import AppLogo from "../components/AppLogo";
 
 interface Mensagem {
     id: number;
@@ -104,7 +105,7 @@ function Chatbot() {
         try {
 
             const response = await api.post(
-                "/api/chatbot",
+                "/chatbot",
                 {
                     mensagem: mensagemEnviada,
                 }
@@ -241,9 +242,7 @@ function Chatbot() {
 
                 <div className="chatbot-brand">
 
-                    <div className="chatbot-logo">
-                        $
-                    </div>
+                    <AppLogo size={38} />
 
 
                     <div className="chatbot-brand-name">

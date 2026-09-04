@@ -2,11 +2,17 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../services/api";
+import AppLogo from "../components/AppLogo";
+import PasswordField from "../components/PasswordField";
+import { emailValido, mensagemErroApi } from "../utils/authErrors";
+import { usePerfil } from "../context/PerfilContext";
 import "./Login.css";
+import "./AuthShared.css";
 
 function Login() {
 
     const navigate = useNavigate();
+    const { atualizarPerfil } = usePerfil();
 
     const [email, setEmail] = useState("");
     const [senha, setSenha] = useState("");
@@ -19,12 +25,18 @@ function Login() {
         event.preventDefault();
 
         setErro("");
+
+        if (!emailValido(email)) {
+            setErro("E-mail inválido");
+            return;
+        }
+
         setCarregando(true);
 
         try {
 
-            const response = await api.post("/api/auth/login", {
-                email: email,
+            const response = await api.post("/auth/login", {
+                email: email.trim(),
                 senha: senha
             });
 
@@ -32,13 +44,17 @@ function Login() {
 
             localStorage.setItem("token", token);
 
+            if (response.data.perfil) {
+                atualizarPerfil(response.data.perfil);
+            }
+
             navigate("/dashboard");
 
         } catch (error) {
 
             console.error(error);
 
-            setErro("E-mail ou senha inválidos.");
+            setErro(mensagemErroApi(error, "E-mail ou senha inválidos."));
 
         } finally {
 
@@ -53,22 +69,15 @@ function Login() {
 
                 <div className="login-box">
 
-                    {/* LOGO */}
-
                     <div className="login-logo">
 
-                        <div className="logo-icon">
-                            $
-                        </div>
+                        <AppLogo size={48} />
 
                         <div className="logo-name">
                             Meu<span>Troco</span>
                         </div>
 
                     </div>
-
-
-                    {/* CABEÇALHO */}
 
                     <div className="login-header">
 
@@ -81,9 +90,6 @@ function Login() {
                         </p>
 
                     </div>
-
-
-                    {/* FORMULÁRIO */}
 
                     <form onSubmit={handleLogin}>
 
@@ -106,41 +112,24 @@ function Login() {
 
                         </div>
 
-
-                        <div className="input-group">
-
-                            <div className="password-label">
-
-                                <label htmlFor="senha">
-                                    Senha
-                                </label>
-
-                                <a href="#">
+                        <PasswordField
+                            id="senha"
+                            label="Senha"
+                            value={senha}
+                            onChange={setSenha}
+                            placeholder="Digite sua senha"
+                            extraLabel={
+                                <Link to="/recuperar-senha">
                                     Esqueceu a senha?
-                                </a>
-
-                            </div>
-
-                            <input
-                                id="senha"
-                                type="password"
-                                value={senha}
-                                onChange={(event) =>
-                                    setSenha(event.target.value)
-                                }
-                                placeholder="Digite sua senha"
-                                required
-                            />
-
-                        </div>
-
+                                </Link>
+                            }
+                        />
 
                         {erro && (
                             <div className="login-error">
                                 {erro}
                             </div>
                         )}
-
 
                         <button
                             className="login-button"
@@ -161,9 +150,6 @@ function Login() {
 
                     </form>
 
-
-                    {/* REGISTRO */}
-
                     <div className="register-text">
 
                         <span>
@@ -175,9 +161,6 @@ function Login() {
                         </Link>
 
                     </div>
-
-
-                    {/* SEGURANÇA */}
 
                     <p className="security-text">
                         🔒 Seus dados estão protegidos

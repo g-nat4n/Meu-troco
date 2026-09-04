@@ -47,6 +47,9 @@ public class SecurityConfig {
                         )
                 )
 
+                .httpBasic(basic -> basic.disable())
+                .formLogin(form -> form.disable())
+
                 .authorizeHttpRequests(auth -> auth
 
                         // Permite o preflight do navegador
@@ -58,6 +61,11 @@ public class SecurityConfig {
                         // Login e registro não precisam de JWT
                         .requestMatchers(
                                 "/api/auth/**"
+                        ).permitAll()
+
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/arquivos/**"
                         ).permitAll()
 
                         .requestMatchers(
@@ -87,8 +95,8 @@ public class SecurityConfig {
         CorsConfiguration configuration =
                 new CorsConfiguration();
 
-        configuration.setAllowedOrigins(
-                List.of("http://localhost:5173")
+        configuration.setAllowedOriginPatterns(
+                List.of("http://localhost:*")
         );
 
         configuration.setAllowedMethods(
@@ -96,6 +104,7 @@ public class SecurityConfig {
                         "GET",
                         "POST",
                         "PUT",
+                        "PATCH",
                         "DELETE",
                         "OPTIONS"
                 )
